@@ -86,7 +86,7 @@ export default function Blog() {
             <Card key={index} className="group overflow-hidden hover:shadow-xl transition-all duration-300">
               <div className="relative overflow-hidden">
                 {post.image.startsWith("/placeholder") ? (
-                  <div className="w-full h-48 bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                  <div className="w-full h-48 bg-gradient-to-r from-[#171A1C] to-[#0F7C38] flex items-center justify-center">
                     <span className="text-white font-semibold">{post.category}</span>
                   </div>
                 ) : (
@@ -99,7 +99,7 @@ export default function Blog() {
                   />
                 )}
                 <div className="absolute top-4 left-4">
-                  <Badge className={`${post.featured ? "bg-yellow-500" : "bg-purple-600"} text-white`}>
+                  <Badge className={`${post.featured ? "bg-[#D4AF37] text-[#171A1C]" : "bg-purple-600 text-[#171A1C]"}`}>
                     {post.category}
                   </Badge>
                 </div>

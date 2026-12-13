@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Phone, Mail, MapPin, Send, Facebook, Instagram, Linkedin, Loader2, CheckCircle } from "lucide-react"
+import { Phone, MapPin, Facebook, Instagram, Linkedin, Loader2, CheckCircle } from "lucide-react"
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -104,12 +104,12 @@ export default function Contact() {
                 className="flex items-center space-x-4 group hover:bg-purple-50 dark:hover:bg-purple-900/20 p-3 rounded-lg transition-colors"
               >
                 <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/50 rounded-full flex items-center justify-center">
-                  <Mail className="w-6 h-6 text-purple-600" />
+                  <Linkedin className="w-6 h-6 text-purple-600" />
                 </div>
                 <div>
-                  <div className="font-semibold text-gray-900 dark:text-white">Email</div>
+                  <div className="font-semibold text-gray-900 dark:text-white">LinkedIn</div>
                   <div className="text-gray-600 dark:text-gray-300 group-hover:text-purple-600">
-                    linkedin.com/in/mahmoudawaleh
+                    Connect on LinkedIn
                   </div>
                 </div>
               </a>
@@ -180,7 +180,7 @@ export default function Contact() {
                 <a href="https://linkedin.com/in/mahmoudawaleh" target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-[#D4AF37] px-6 py-3 font-semibold text-[#171A1C] hover:bg-[#E2C45D]">
                   Message on LinkedIn
                 </a>
-              </div>}
+              </div>
             </CardContent>
           </Card>
         </div>
