@@ -32,7 +32,7 @@ export default function GovernmentCommunicationBlog() {
 
         <article className="bg-white rounded-2xl shadow-lg overflow-hidden">
           {/* Featured Image */}
-          <div className="relative h-[400px] w-full bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600">
+          <div className="relative h-[400px] w-full bg-gradient-to-r from-[#171A1C] via-[#0F7C38] to-[#171A1C]">
             <div className="absolute inset-0 bg-black/20"></div>
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center text-white">
@@ -231,7 +231,7 @@ export default function GovernmentCommunicationBlog() {
         </article>
 
         {/* Related Content */}
-        <Card className="mt-8 bg-gradient-to-r from-purple-50 to-blue-50">
+        <Card className="mt-8 bg-gradient-to-r from-[#F8F3E3] to-white">
           <CardContent className="p-6">
             <h3 className="text-lg font-semibold mb-2">Related Work</h3>
             <p className="text-gray-600 mb-4">

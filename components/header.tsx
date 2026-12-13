@@ -56,12 +56,10 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm z-50 border-b border-gray-100 dark:border-gray-800">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">MA</span>
-            </div>
-            <span className="font-bold text-xl text-gray-900 dark:text-white">Mahmoud Awaleh</span>
-          </div>
+          <a href="#home" className="flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7C38] focus-visible:ring-offset-2" aria-label="Mahmoud Awaleh, home">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-[#D4AF37] text-sm font-bold text-[#171A1C]">M2</span>
+            <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white sm:text-xl">Mahmoud Awaleh</span>
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8" aria-label="Main navigation">
@@ -88,7 +86,7 @@ export default function Header() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => window.open("https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021", "_blank")}
+              onClick={() => window.open("https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021", "_blank", "noopener,noreferrer")}
             >
               View Portfolio
             </Button>
@@ -108,6 +106,7 @@ export default function Header() {
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </Button>
             <button
+              type="button"
               ref={menuButtonRef}
               className="p-2"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -143,7 +142,7 @@ export default function Header() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => window.open("https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021", "_blank")}
+                  onClick={() => window.open("https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021", "_blank", "noopener,noreferrer")}
                 >
                   View Portfolio
                 </Button>

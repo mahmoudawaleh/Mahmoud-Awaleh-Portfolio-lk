@@ -86,7 +86,7 @@ export default function Portfolio() {
 
         {/* Featured Portfolio */}
         <div className="mb-16">
-          <Card className="bg-gradient-to-r from-purple-600 to-blue-600 text-white overflow-hidden">
+          <Card className="bg-gradient-to-r from-[#171A1C] to-[#0F7C38] text-white overflow-hidden">
             <CardContent className="p-8 md:p-12">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-6">

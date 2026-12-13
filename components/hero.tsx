@@ -73,7 +73,7 @@ export default function Hero() {
                 alt="Portrait of Mahmoud Awaleh"
                 width={640}
                 height={760}
-                className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
+                className="aspect-[4/5] h-auto w-full rounded-[1.5rem] object-cover"
                 priority
               />
               <div className="px-3 pb-3 pt-5">
