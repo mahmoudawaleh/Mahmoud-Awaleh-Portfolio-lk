@@ -31,15 +31,6 @@ export default function Component() {
       aria-labelledby="profile-card-title"
       className="relative overflow-hidden bg-[#171A1C] px-4 py-16 text-[#F8F3E3] sm:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#D4AF37]/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-[#D4AF37]/[0.07] blur-3xl"
-      />
-
       <div className="relative mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
         <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.035] p-6 sm:p-8">
           <div>
@@ -80,14 +71,14 @@ export default function Component() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#D4AF37]/25 bg-gradient-to-br from-[#242729] to-[#1A1C1D] p-6 sm:p-8">
+        <div className="rounded-2xl border border-white/10 bg-[#09090B] p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">Explore my work</p>
               <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">Systems, products, and practice</h3>
             </div>
             <span className="rounded-full border border-[#D4AF37]/30 px-3 py-1 text-[11px] font-medium text-[#D4AF37]">
-              M2 · Void &amp; Gold
+              M2 CONSULTING
             </span>
           </div>
 

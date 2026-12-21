@@ -12,23 +12,23 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#171A1C] pb-20 pt-32 text-[#F8F3E3] sm:pb-24"
+      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] pb-20 pt-32 text-[#F4F4F5] sm:pb-24"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-20 h-96 w-96 rounded-full bg-[#D4AF37]/10 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-1/4 h-80 w-80 rounded-full bg-[#D4AF37]/[0.06] blur-3xl" />
-
       <div className="container relative mx-auto px-4">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-8">
             <div className="space-y-5">
               <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#D4AF37]">
                 <span className="h-px w-8 bg-[#D4AF37]" />
-                Independent Strategic Consultant
+                M2 Consulting · Independent Practice
               </p>
               <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
                 Mahmoud Awaleh
                 <span className="mt-3 block text-[#D4AF37]">Digital Architect &amp; Sovereign Innovation Strategist</span>
               </h1>
+              <p className="max-w-xl text-xs font-medium uppercase leading-6 tracking-[0.16em] text-white/55">
+                Strategy · Policy · Technology · Infrastructure · Investment Enablement
+              </p>
               <p className="max-w-2xl text-base leading-8 text-white/70 sm:text-lg">
                 I design and build digital systems that turn institutional knowledge, public services, and complex ideas into usable, trustworthy infrastructure.
               </p>
@@ -66,19 +66,18 @@ export default function Hero() {
           </div>
 
           <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute inset-0 rounded-[2rem] bg-[#D4AF37]/15 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#D4AF37]/30 bg-white/[0.04] p-3 shadow-2xl">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-3">
               <Image
                 src="/images/mahmoud-formal.jpg"
                 alt="Portrait of Mahmoud Awaleh"
-                width={640}
-                height={760}
-                className="aspect-[4/5] h-auto w-full rounded-[1.5rem] object-cover"
+                width={960}
+                height={950}
+                className="h-auto w-full rounded-[1.5rem] object-cover"
                 priority
               />
               <div className="px-3 pb-3 pt-5">
-                <p className="text-lg font-semibold text-white">M2 · Void &amp; Gold</p>
-                <p className="mt-1 text-sm text-white/55">Strategy · Systems · Digital products</p>
+                <p className="text-lg font-semibold text-white">M2 Consulting</p>
+                <p className="mt-1 text-sm text-white/55">Strategy · Policy · Technology · Infrastructure</p>
               </div>
             </div>
           </div>

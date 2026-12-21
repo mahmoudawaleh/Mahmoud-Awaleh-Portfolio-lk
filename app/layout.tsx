@@ -4,7 +4,7 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://m2awaleh.vercel.app"),
-  title: "Mahmoud Awaleh | Digital Architect & Sovereign Innovation Strategist",
+  title: "M2 Consulting | Mahmoud Awaleh",
   description:
     "Independent strategic consultant designing governance systems, digital public infrastructure, institutional workflows and trustworthy digital products in the Republic of Somaliland.",
   keywords: [
@@ -25,10 +25,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://m2awaleh.vercel.app",
-    title: "Mahmoud Awaleh | Digital Architect",
+    title: "M2 Consulting | Mahmoud Awaleh",
     description:
-      "Governance, institutional design and trustworthy digital infrastructure.",
-    siteName: "Mahmoud Awaleh",
+      "Strategy, policy, technology and infrastructure for public institutions.",
+    siteName: "M2 Consulting",
   },
   twitter: {
     card: "summary_large_image",
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F3E3" },
-    { media: "(prefers-color-scheme: dark)", color: "#171A1C" },
+    { media: "(prefers-color-scheme: light)", color: "#09090B" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" }
   ],
   width: "device-width",
   initialScale: 1,
@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="bg-background">
+    <html lang="en" className="dark bg-background">
       <body className="font-sans">
         <a
           href="#main-content"

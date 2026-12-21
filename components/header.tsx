@@ -2,11 +2,10 @@
 
 import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { Menu, X, Moon, Sun } from "lucide-react"
+import { Menu, X } from "lucide-react"
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isDark, setIsDark] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -19,16 +18,6 @@ export default function Header() {
     { name: "Blog", href: "#blog" },
     { name: "Contact", href: "#contact" },
   ]
-
-  useEffect(() => {
-    const isDarkMode = document.documentElement.classList.contains("dark")
-    setIsDark(isDarkMode)
-  }, [])
-
-  const toggleDarkMode = () => {
-    document.documentElement.classList.toggle("dark")
-    setIsDark(!isDark)
-  }
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -53,16 +42,19 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm z-50 border-b border-gray-100 dark:border-gray-800">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#09090B]/90 backdrop-blur-xl">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7C38] focus-visible:ring-offset-2" aria-label="Mahmoud Awaleh, home">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-[#D4AF37] text-sm font-bold text-[#171A1C]">M2</span>
-            <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white sm:text-xl">Mahmoud Awaleh</span>
+          <a href="#home" className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2" aria-label="Mahmoud Awaleh, home">
+            <span
+              aria-hidden="true"
+              className="h-10 w-48 bg-contain bg-left bg-no-repeat invert mix-blend-screen sm:w-56"
+              style={{ backgroundImage: 'url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Dec%2014%2C%202026%2C%2012_19_36%20AM-si0YXZpjM2TErAhGrhftqK6J4KKOTy.jpg")' }}
+            />
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8" aria-label="Main navigation">
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
             {navItems.map((item) => (
               <a
                 key={item.name}
@@ -74,15 +66,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center space-x-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleDarkMode}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </Button>
+          <div className="hidden items-center gap-3 md:flex">
             <Button
               variant="outline"
               size="sm"
@@ -96,15 +80,7 @@ export default function Header() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center space-x-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleDarkMode}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </Button>
+          <div className="flex items-center gap-2 md:hidden">
             <button
               type="button"
               ref={menuButtonRef}
@@ -127,7 +103,7 @@ export default function Header() {
             className="md:hidden mt-4 pb-4 border-t border-gray-100 dark:border-gray-800"
             aria-label="Mobile navigation"
           >
-            <div className="flex flex-col space-y-4 pt-4">
+            <div className="flex flex-col gap-4 pt-4">
               {navItems.map((item) => (
                 <a
                   key={item.name}
@@ -138,7 +114,7 @@ export default function Header() {
                   {item.name}
                 </a>
               ))}
-              <div className="flex flex-col space-y-2 pt-4">
+              <div className="flex flex-col gap-2 pt-4">
                 <Button
                   variant="outline"
                   size="sm"
