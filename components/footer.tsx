@@ -1,4 +1,5 @@
-import { Github, Instagram, Linkedin, Mail } from "lucide-react"
+import Link from "next/link"
+import { Github, Instagram, Linkedin } from "lucide-react"
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -43,10 +44,13 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-[#D4AF37]">Explore</h3>
             <ul className="mt-4 space-y-3 text-sm text-white/60">
-              <li><a className="hover:text-[#D4AF37]" href="#about">About</a></li>
-              <li><a className="hover:text-[#D4AF37]" href="#work">Selected work</a></li>
-              <li><a className="hover:text-[#D4AF37]" href="#services">Capabilities</a></li>
-              <li><a className="hover:text-[#D4AF37]" href="#contact">Contact</a></li>
+              <li><Link className="hover:text-[#D4AF37]" href="/#about">About</Link></li>
+              <li><Link className="hover:text-[#D4AF37]" href="/#work">Selected work</Link></li>
+              <li><Link className="hover:text-[#D4AF37]" href="/portfolio">Portfolio index</Link></li>
+              <li><Link className="hover:text-[#D4AF37]" href="/blog">Writing</Link></li>
+              <li><Link className="hover:text-[#D4AF37]" href="/#services">Capabilities</Link></li>
+              <li><Link className="hover:text-[#D4AF37]" href="/#contact">Contact</Link></li>
+              <li><Link className="hover:text-[#D4AF37]" href="/sitemap">Sitemap</Link></li>
             </ul>
           </div>
 
@@ -59,8 +63,12 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-white/40">
-          © {currentYear} Mahmoud Awaleh. Project status and claims are documented against available evidence.
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {currentYear} Mahmoud Awaleh. Project status and claims are documented against available evidence.</p>
+          <p className="flex items-center gap-4">
+            <Link className="hover:text-[#D4AF37]" href="/sitemap">Sitemap</Link>
+            <a className="hover:text-[#D4AF37]" href="/sitemap.xml">XML sitemap</a>
+          </p>
         </div>
       </div>
     </footer>
