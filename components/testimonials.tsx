@@ -57,7 +57,7 @@ export default function Testimonials() {
                 <p className="text-gray-600 leading-relaxed mb-6">"{testimonial.content}"</p>
 
                 <div className="flex items-center">
-                  <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full mr-4">
                     <Image
                       src={testimonial.avatar || "/placeholder.svg"}
                       alt={testimonial.name}

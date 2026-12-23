@@ -5,73 +5,11 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Eye, Book } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
+import { portfolioProjects } from "@/lib/content"
 
 export default function Portfolio() {
-  const projects = [
-    {
-      title: "Somaliland National ID Card Design",
-      category: "Government Branding",
-      description: "Complete design and branding for Somaliland's national identification system.",
-      image: "/images/mahmoud-office.jpg",
-      tags: ["Branding", "Government", "Identity Design"],
-    },
-    {
-      title: "Somaliland Visa Sticker Design",
-      category: "Government Security",
-      description:
-        "Comprehensive visa sticker design system featuring multiple visa types with advanced security features and professional government branding.",
-      image: "/images/visa-design.jpeg",
-      tags: ["Security Design", "Government", "Document Design"],
-    },
-    {
-      title: "Somaliland Presidential Special Force (CIM) Logo",
-      category: "Government Security",
-      description:
-        "Professional logo design for Ciidanka Ilaalada Madaxtooyada JSL (CIM) - the Presidential Special Force, featuring military symbolism and national identity elements.",
-      image: "/images/cim/cim-logo-main.png",
-      tags: ["Security Design", "Government", "Military Branding"],
-      link: "/portfolio/cim-special-force",
-    },
-    {
-      title: "Somaliland Voter ID Design",
-      category: "Electoral Design",
-      description: "Comprehensive voter identification card design for democratic processes.",
-      image: "/images/mahmoud-formal.jpg",
-      tags: ["Electoral", "Design", "Democracy"],
-    },
-    {
-      title: "Vehicle Tax Sticker Design",
-      category: "Public Service",
-      description: "First-ever vehicle tax sticker design for Somaliland transportation system.",
-      image: "/images/mahmoud-working.jpg",
-      tags: ["Transportation", "Tax", "Public Service"],
-    },
-    {
-      title: "CSC Somaliland Magazine Collection",
-      category: "Editorial & Publishing",
-      description:
-        "Quarterly magazine publication showcasing civil service reforms, achievements, and institutional developments throughout 2023.",
-      image: "/images/magazines/csc-q1-2023.png",
-      tags: ["Publishing", "Editorial", "Communications"],
-      link: "/portfolio/magazine",
-    },
-    {
-      title: "Regional Sports Logos Redesign",
-      category: "Sports Branding",
-      description:
-        "Complete redesign of Somaliland regional sports logos and branding, creating professional identities for football clubs across the country.",
-      image: "/images/sports-logos/all-logos.webp",
-      tags: ["Sports", "Regional", "Logo Design"],
-      link: "/portfolio/sports-logos",
-    },
-    {
-      title: "Civil Service Commission Branding",
-      category: "Corporate Identity",
-      description: "Comprehensive branding and communication strategy for the Civil Service Commission.",
-      image: "/placeholder.svg?height=300&width=400",
-      tags: ["Corporate", "Government", "Strategy"],
-    },
-  ]
+  const projects = portfolioProjects
 
   return (
     <section id="portfolio" className="py-20 bg-gray-50">
@@ -86,7 +24,7 @@ export default function Portfolio() {
 
         {/* Featured Portfolio */}
         <div className="mb-16">
-          <Card className="bg-gradient-to-r from-purple-600 to-blue-600 text-white overflow-hidden">
+          <Card className="bg-gradient-to-r from-[#171A1C] to-[#0F7C38] text-white overflow-hidden">
             <CardContent className="p-8 md:p-12">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-6">
@@ -158,8 +96,8 @@ export default function Portfolio() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <Card key={index} className="group overflow-hidden hover:shadow-xl transition-all duration-300">
+          {projects.map((project) => (
+            <Card key={project.slug} className="group overflow-hidden hover:shadow-xl transition-all duration-300">
               <div className="relative overflow-hidden h-64">
                 {project.image.startsWith("/placeholder") ? (
                   <img
@@ -187,26 +125,16 @@ export default function Portfolio() {
                     )}
                   </div>
                 )}
-                <div className="absolute inset-0 bg-purple-600/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <div className="flex space-x-4">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => {
-                        if (project.link) {
-                          window.open(project.link, "_blank")
-                        }
-                      }}
-                    >
-                      <Eye className="w-4 h-4 mr-2" />
-                      View
-                    </Button>
-                    <Button size="sm" variant="secondary">
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      Details
+                {project.caseStudyHref && (
+                  <div className="absolute inset-0 bg-purple-600/80 opacity-0 focus-within:opacity-100 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <Button size="sm" variant="secondary" asChild>
+                      <Link href={project.caseStudyHref}>
+                        <Eye className="w-4 h-4 mr-2" />
+                        View case study
+                      </Link>
                     </Button>
                   </div>
-                </div>
+                )}
               </div>
               <CardContent className="p-6">
                 <div className="mb-2">
@@ -229,8 +157,8 @@ export default function Portfolio() {
         </div>
 
         <div className="text-center mt-12">
-          <Button size="lg" className="bg-purple-600 hover:bg-purple-700">
-            View All Projects
+          <Button size="lg" className="bg-purple-600 hover:bg-purple-700" asChild>
+            <Link href="/portfolio">View All Projects</Link>
           </Button>
         </div>
       </div>

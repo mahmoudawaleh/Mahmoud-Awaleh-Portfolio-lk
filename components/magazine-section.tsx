@@ -81,7 +81,7 @@ export default function MagazineSection() {
         </div>
 
         {/* Featured Magazine Collection */}
-        <Card className="mb-16 overflow-hidden bg-gradient-to-r from-purple-50 to-blue-50 border-none shadow-lg">
+        <Card className="mb-16 overflow-hidden bg-gradient-to-r from-[#F8F3E3] to-white border-none shadow-lg">
           <CardContent className="p-0">
             <div className="grid md:grid-cols-2 items-center">
               <div className="p-8 md:p-12 space-y-6">
@@ -126,7 +126,7 @@ export default function MagazineSection() {
                   </Button>
                 </div>
               </div>
-              <div className="relative h-full min-h-[400px] bg-gradient-to-r from-purple-100 to-blue-100 p-8">
+              <div className="relative h-full min-h-[400px] bg-gradient-to-r from-[#F8F3E3] to-white p-8">
                 <div className="grid grid-cols-2 gap-4 h-full">
                   <div className="space-y-4">
                     <div className="bg-white rounded-lg shadow-lg p-2 transform rotate-3 hover:rotate-0 transition-transform">

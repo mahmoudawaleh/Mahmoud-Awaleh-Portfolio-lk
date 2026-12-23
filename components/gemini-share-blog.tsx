@@ -207,7 +207,7 @@ export default function GeminiShareBlog() {
         </article>
 
         {/* Featured Link Card */}
-        <Card className="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <Card className="mt-8 bg-gradient-to-r from-[#F8F3E3] to-white">
           <CardContent className="p-6">
             <h3 className="text-lg font-semibold mb-2">Explore My Gemini Project</h3>
             <p className="text-gray-600 mb-4">

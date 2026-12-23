@@ -447,7 +447,7 @@ export default function DesignShowcase() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-none overflow-hidden">
+          <Card className="bg-gradient-to-r from-[#F8F3E3] to-white border-none overflow-hidden">
             <CardContent className="p-8">
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Design Capabilities</h3>

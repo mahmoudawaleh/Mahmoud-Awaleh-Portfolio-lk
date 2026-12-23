@@ -17,7 +17,7 @@ import GovernmentPublications from "@/components/government-publications"
 
 export default function HomePage() {
   return (
-    <div id="main-content" className="min-h-screen bg-white">
+    <div id="main-content" className="portfolio-site min-h-screen bg-background text-foreground">
       <Header />
       <Hero />
       <ProfileCard />

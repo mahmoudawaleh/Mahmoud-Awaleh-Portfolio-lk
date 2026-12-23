@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react"
 
 export default function CallToAction() {
   return (
-    <section className="py-20 bg-gradient-to-r from-purple-600 to-blue-600">
+    <section className="py-20 bg-gradient-to-r from-[#171A1C] to-[#0F7C38]">
       <div className="container mx-auto px-4 text-center">
         <div className="max-w-3xl mx-auto space-y-8">
           <h2 className="text-4xl lg:text-5xl font-bold text-white">
