@@ -7,6 +7,7 @@ import PageIntro from "@/components/page-intro"
 import PageShell from "@/components/page-shell"
 import Pagination from "@/components/ui/pagination"
 import { blogPosts } from "@/lib/content"
+import { identity } from "@/lib/identity"
 import { pageHref, paginate, parsePageParam } from "@/lib/pagination"
 
 const PER_PAGE = 3
@@ -18,9 +19,8 @@ type BlogIndexProps = {
 export async function generateMetadata({ searchParams }: BlogIndexProps): Promise<Metadata> {
   const { page: pageParam } = await searchParams
   const { page } = paginate(blogPosts, parsePageParam(pageParam), PER_PAGE)
-  const title = page > 1 ? `Writing — Page ${page} | Mahmoud Awaleh` : "Writing | Mahmoud Awaleh"
-  const description =
-    "Essays and field notes on design, AI tools and government communication by Mahmoud Awaleh, Digital Architect and Sovereign Innovation Strategist."
+  const title = page > 1 ? `Writing — Page ${page} | ${identity.organization.name}` : `Writing | ${identity.organization.name}`
+  const description = `Essays and field notes on design, AI tools and government communication by ${identity.organization.founder}, founder of ${identity.organization.name}.`
   const canonical = pageHref("/blog", page)
 
   return {

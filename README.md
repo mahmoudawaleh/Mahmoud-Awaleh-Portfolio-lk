@@ -1,30 +1,76 @@
-# Mahmoud Mohamed Awaleh portfoli
+# M2 Creative & Consulting — Portfolio
 
-*Automatically synced with your [v0.dev](https://v0.dev) deployments*
+**Status:** Production
+**Organization:** M2 Creative & Consulting
+**Founder / Lead:** Mohamoud Mohamed Awaleh
+**Positioning:** Strategic Digital Transformation • Creative Technology • Institutional Intelligence
+**Location:** Hargeisa, Republic of Somaliland
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/mahmoudawaleh-7861s-projects/v0-mahmoud-mohamed-awaleh-portfoli-xv)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev/chat/projects/s7iVcA74yQG)
+## What is it?
 
-## Overview
+The official portfolio and professional record of M2 Creative & Consulting and its founder, Mohamoud Mohamed Awaleh. It presents selected work for national institutions and public programmes, writing on design and public technology, and the practice's capabilities and approach.
 
-This repository will stay in sync with your deployed chats on [v0.dev](https://v0.dev).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.dev](https://v0.dev).
+## Why does it exist?
 
-## Deployment
+To give M2 one authoritative, evidence-minded public surface — instead of scattered profiles — and to make the practice's identity, work and claims verifiable in one place.
 
-Your project is live at:
+## What works
 
-**[https://vercel.com/mahmoudawaleh-7861s-projects/v0-mahmoud-mohamed-awaleh-portfoli-xv](https://vercel.com/mahmoudawaleh-7861s-projects/v0-mahmoud-mohamed-awaleh-portfoli-xv)**
+- Homepage: positioning, profile, about, work process, selected projects, design showcase, publications, writing, capabilities, clients, testimonials and contact.
+- Paginated indexes: `/portfolio`, `/blog` and `/sitemap` with `?page=` navigation.
+- Case studies and articles, each with its own route and metadata.
+- Machine-readable outputs: `/sitemap.xml`, `/robots.txt` and `/identity.json`.
+- Accessible navigation (skip link, `aria-current`, keyboard focus states) and reduced-motion support.
 
-## Build your app
+## Identity registry (single source of truth)
 
-Continue building your app on:
+`m2-identity.json` is the canonical M2 identity registry: organization name, founder, positioning, principles, links, brand palette, typography and documentation standards. The site reads it through `lib/identity.ts`, so metadata, footer, hero, profile card and page titles cannot drift apart.
 
-**[https://v0.dev/chat/projects/s7iVcA74yQG](https://v0.dev/chat/projects/s7iVcA74yQG)**
+- Source: [`m2-identity.json`](./m2-identity.json)
+- Public endpoint: [`/identity.json`](https://m2awaleh.vercel.app/identity.json)
+- Never hard-code an M2 URL or canonical name in a new component — read it from the registry.
 
-## How It Works
+## Technology
 
-1. Create and modify your project using [v0.dev](https://v0.dev)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+- Next.js 15 (App Router), React 19, TypeScript
+- Tailwind CSS 3 with shadcn/ui and Radix primitives
+- lucide-react icons
+- next/font: Lexend (headings) and Krub (body)
+
+## Run locally
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # production build
+```
+
+## Structure
+
+```text
+app/                 routes, metadata, sitemap, robots, identity.json endpoint
+components/          page sections and UI primitives
+lib/identity.ts      typed access to the M2 identity registry
+lib/site.ts          site configuration and destination index
+lib/content.ts       projects, case studies and writing
+lib/pagination.ts    pagination helpers
+public/              images and static assets
+m2-identity.json     M2 canonical identity registry
+```
+
+## Links
+
+- Website: https://m2awaleh.vercel.app
+- GitHub: https://github.com/mahmoudawaleh
+- M2 on GitHub: https://github.com/m2creativeplus
+- LinkedIn: https://linkedin.com/in/mahmoudawaleh
+
+---
+
+**M2 Creative & Consulting**
+Strategic Digital Transformation • Creative Technology • Institutional Intelligence
+Republic of Somaliland
+
+**Design is Policy. | Build > Plan.**
+
+© 2026 M2 Creative & Consulting. All rights reserved.

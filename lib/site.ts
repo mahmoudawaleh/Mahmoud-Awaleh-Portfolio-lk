@@ -1,13 +1,16 @@
 import { blogPosts, portfolioProjects } from "@/lib/content"
+import { identity } from "@/lib/identity"
 
 export const siteConfig = {
-  name: "M2 Consulting",
-  owner: "Mahmoud Awaleh",
-  role: "Digital Architect & Sovereign Innovation Strategist",
-  url: "https://m2awaleh.vercel.app",
-  description:
-    "Independent strategic consultant designing governance systems, digital public infrastructure, institutional workflows and trustworthy digital products in the Republic of Somaliland.",
-  contentUpdated: "2026-12-24",
+  name: identity.organization.name,
+  shortName: identity.organization.short_name,
+  owner: identity.organization.founder,
+  role: identity.organization.founder_title,
+  positioning: identity.positioning.line,
+  location: identity.organization.location,
+  url: identity.links.website,
+  description: identity.organization.description,
+  contentUpdated: identity.updated,
 }
 
 export function absoluteUrl(path: string): string {
@@ -44,49 +47,49 @@ export type ExternalProfile = {
 export const externalProfiles: ExternalProfile[] = [
   {
     key: "github",
-    name: "GitHub — Mahmoud Awaleh",
-    href: "https://github.com/mahmoudawaleh",
+    name: `GitHub — ${identity.organization.founder}`,
+    href: identity.links.github,
     description: "Repositories, prototypes and engineering work.",
   },
   {
     key: "linkedin",
-    name: "LinkedIn — Mahmoud Awaleh",
-    href: "https://linkedin.com/in/mahmoudawaleh",
+    name: `LinkedIn — ${identity.organization.founder}`,
+    href: identity.links.linkedin,
     description: "Professional profile, experience and correspondence.",
   },
   {
     key: "x",
     name: "X — @mahmoudawaleh",
-    href: "https://x.com/mahmoudawaleh",
+    href: identity.links.x,
     description: "Short-form commentary on design and public technology.",
   },
   {
     key: "instagram",
     name: "Instagram — @m2awaleh",
-    href: "https://www.instagram.com/m2awaleh",
+    href: identity.links.instagram,
     description: "Selected visual design and identity work.",
   },
   {
     key: "m2-creative-github",
-    name: "M2 Creative & Consulting on GitHub",
-    href: "https://github.com/m2creativeplus",
+    name: `${identity.organization.name} on GitHub`,
+    href: identity.links.github_org,
     description: "Organisation profile for M2 Creative & Consulting.",
   },
   {
     key: "portfolio-2021",
     name: "Design portfolio 2021 on Issuu",
-    href: "https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021",
+    href: identity.links.portfolio,
     description: "Fifteen years of selected brand and government design work.",
   },
   {
     key: "kaltirsi",
     name: "Kaltirsi / Dabshid",
-    href: "https://dabshid-calendar-v3.vercel.app/",
+    href: identity.links.kaltirsi,
     description: "Somali calendar and cultural technology product.",
   },
 ]
 
-export type SiteEntryKind = "page" | "section" | "article" | "case-study" | "profile"
+export type SiteEntryKind = "page" | "section" | "article" | "case-study" | "profile" | "registry"
 
 export const siteEntryKindLabels: Record<SiteEntryKind, string> = {
   page: "Page",
@@ -94,6 +97,7 @@ export const siteEntryKindLabels: Record<SiteEntryKind, string> = {
   article: "Article",
   "case-study": "Case study",
   profile: "Profile",
+  registry: "Registry",
 }
 
 export type SiteEntry = {
@@ -144,6 +148,14 @@ export function getSiteEntries(): SiteEntry[] {
       href: "/sitemap",
       kind: "page",
       group: "Pages",
+    },
+    {
+      key: "registry-identity",
+      title: "M2 identity registry",
+      description: "Machine-readable name, positioning, principles, links, brand and standards for M2 Creative & Consulting.",
+      href: identity.links.identity,
+      kind: "registry",
+      group: "Machine-readable",
     },
   ]
 

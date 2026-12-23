@@ -3,23 +3,27 @@
 import Image from "next/image"
 import { ArrowUpRight, Github, Globe2, Layers3, MapPin } from "lucide-react"
 
+import { identity } from "@/lib/identity"
+
+const { organization, positioning, links } = identity
+
 const profileLinks = [
   {
     label: "GitHub",
     detail: "Code and public work",
-    href: "https://github.com/mahmoudawaleh/",
+    href: links.github,
     icon: Github,
   },
   {
     label: "Portfolio",
     detail: "Selected work and projects",
-    href: "https://m2awaleh.vercel.app/",
+    href: links.website,
     icon: Globe2,
   },
   {
     label: "Kaltirsi / Dabshid",
     detail: "Digital calendar project",
-    href: "https://dabshid-calendar-v3.vercel.app/",
+    href: links.kaltirsi,
     icon: Layers3,
   },
 ]
@@ -43,7 +47,7 @@ export default function Component() {
               <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-black/30 sm:h-28 sm:w-28">
                 <Image
                   src="/images/mahmoud-formal.jpg"
-                  alt="Mahmoud Awaleh"
+                  alt={organization.founder}
                   fill
                   sizes="112px"
                   className="object-cover"
@@ -51,11 +55,9 @@ export default function Component() {
               </div>
               <div>
                 <h2 id="profile-card-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                  Mahmoud Awaleh
+                  {organization.founder}
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-white/65">
-                  Digital Architect &amp; Sovereign Innovation Strategist
-                </p>
+                <p className="mt-2 text-sm leading-6 text-white/65">{positioning.line}</p>
               </div>
             </div>
 
@@ -67,18 +69,18 @@ export default function Component() {
 
           <div className="mt-8 flex items-center gap-2 border-t border-white/10 pt-5 text-sm text-white/55">
             <MapPin className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
-            Hargeisa, Republic of Somaliland
+            {organization.location}
           </div>
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-[#09090B] p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">Explore my work</p>
               <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">Systems, products, and practice</h3>
             </div>
-            <span className="rounded-full border border-[#D4AF37]/30 px-3 py-1 text-[11px] font-medium text-[#D4AF37]">
-              M2 CONSULTING
+            <span className="rounded-full border border-[#D4AF37]/30 px-3 py-1 text-[11px] font-medium uppercase text-[#D4AF37]">
+              {organization.name}
             </span>
           </div>
 

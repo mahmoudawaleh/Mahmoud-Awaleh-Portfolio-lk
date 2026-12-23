@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Phone, MapPin, Facebook, Instagram, Linkedin, Loader2, CheckCircle } from "lucide-react"
 
+import { identity } from "@/lib/identity"
+
 function XIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -130,7 +132,7 @@ export default function Contact() {
               <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Follow Me</h4>
               <div className="flex space-x-4">
                 <a
-                  href="https://facebook.com/mahmoud.awaleh"
+                  href={identity.links.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow on Facebook"
@@ -139,7 +141,7 @@ export default function Contact() {
                   <Facebook className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://twitter.com/mahmoudawaleh"
+                  href={identity.links.x}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow on X (formerly Twitter)"
@@ -148,7 +150,7 @@ export default function Contact() {
                   <XIcon className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://www.instagram.com/m2awaleh"
+                  href={identity.links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow on Instagram"
@@ -157,7 +159,7 @@ export default function Contact() {
                   <Instagram className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://linkedin.com/in/mahmoudawaleh"
+                  href={identity.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Connect on LinkedIn"

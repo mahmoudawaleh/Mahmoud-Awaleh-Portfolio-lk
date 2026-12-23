@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react"
 import PageIntro from "@/components/page-intro"
 import PageShell from "@/components/page-shell"
 import Pagination from "@/components/ui/pagination"
+import { identity } from "@/lib/identity"
 import { siteConfig, siteEntryKindLabels, getSiteEntries, getSiteGroups, type SiteEntry } from "@/lib/site"
 import { pageHref, paginate, parsePageParam } from "@/lib/pagination"
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ searchParams }: SitemapPageProps): Prom
   const { page: pageParam } = await searchParams
   const entries = getSiteEntries()
   const { page } = paginate(entries, parsePageParam(pageParam), PER_PAGE)
-  const title = page > 1 ? `Sitemap — Page ${page} | Mahmoud Awaleh` : "Sitemap | Mahmoud Awaleh"
+  const title = page > 1 ? `Sitemap — Page ${page} | ${identity.organization.name}` : `Sitemap | ${identity.organization.name}`
   const description = `Every page, section and destination on ${siteConfig.url.replace(/^https?:\/\//, "")}, in one paginated index.`
   const canonical = pageHref("/sitemap", page)
 
@@ -117,6 +118,10 @@ export default async function SitemapPage({ searchParams }: SitemapPageProps) {
           Machine-readable index:{" "}
           <a href={xmlSitemapHref} className="text-primary underline-offset-4 hover:underline">
             {siteConfig.url}/sitemap.xml
+          </a>{" "}
+          and the{" "}
+          <a href={identity.links.identity} className="text-primary underline-offset-4 hover:underline">
+            identity registry
           </a>{" "}
           — {result.totalItems} destinations, {PER_PAGE} per page via the{" "}
           <span className="font-mono text-foreground">?{PER_PAGE_PARAM}=</span> parameter.

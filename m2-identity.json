@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-24",
+  "organization": {
+    "name": "M2 Creative & Consulting",
+    "short_name": "M2",
+    "founder": "Mohamoud Mohamed Awaleh",
+    "founder_title": "Founder | Strategic Lead",
+    "location": "Hargeisa, Republic of Somaliland",
+    "country": "Republic of Somaliland",
+    "copyright": "© 2026 M2 Creative & Consulting. All rights reserved.",
+    "description": "M2 Creative & Consulting is an independent strategic digital transformation and creative technology practice based in the Republic of Somaliland.",
+    "master_description": "M2 Creative & Consulting is an independent strategic digital transformation and creative technology practice based in the Republic of Somaliland. M2 designs, builds and modernizes digital products, institutional systems, knowledge platforms, intelligent workflows and public-facing experiences — combining strategy, design, technology, automation and institutional knowledge into functional systems."
+  },
+  "positioning": {
+    "primary": "Strategic Digital Transformation",
+    "secondary": "Creative Technology",
+    "tertiary": "Institutional Intelligence",
+    "line": "Strategic Digital Transformation • Creative Technology • Institutional Intelligence"
+  },
+  "principles": [
+    "Design is Policy.",
+    "Build > Plan.",
+    "Functional systems. Real automation. No hollow shells."
+  ],
+  "links": {
+    "website": "https://m2awaleh.vercel.app",
+    "identity": "/identity.json",
+    "github": "https://github.com/mahmoudawaleh",
+    "github_org": "https://github.com/m2creativeplus",
+    "linkedin": "https://linkedin.com/in/mahmoudawaleh",
+    "x": "https://x.com/mahmoudawaleh",
+    "facebook": "https://facebook.com/mahmoud.awaleh",
+    "instagram": "https://www.instagram.com/m2awaleh",
+    "portfolio": "https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021",
+    "kaltirsi": "https://dabshid-calendar-v3.vercel.app/",
+    "contact": "/#contact"
+  },
+  "brand": {
+    "green": "#1EB53A",
+    "red": "#D21034",
+    "gold": "#FFD700",
+    "sovereign_green": "#006B3C",
+    "sovereign_gold": "#D4AF37",
+    "sovereign_red": "#DA291C"
+  },
+  "typography": {
+    "headings": "Lexend",
+    "body": "Krub",
+    "arabic": "Noto Sans Arabic"
+  },
+  "standards": {
+    "statuses": ["Production", "Beta", "Prototype", "Development", "Research", "Archived", "Deprecated"],
+    "truth_levels": ["VERIFIED", "CORROBORATED", "REPORTED", "UNVERIFIED", "DISPUTED", "FALSE", "UNKNOWN"]
+  }
+}

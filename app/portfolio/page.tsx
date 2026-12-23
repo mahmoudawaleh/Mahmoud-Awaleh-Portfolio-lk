@@ -7,6 +7,7 @@ import PageIntro from "@/components/page-intro"
 import PageShell from "@/components/page-shell"
 import Pagination from "@/components/ui/pagination"
 import { portfolioProjects } from "@/lib/content"
+import { identity } from "@/lib/identity"
 import { pageHref, paginate, parsePageParam } from "@/lib/pagination"
 import { cn } from "@/lib/utils"
 
@@ -19,7 +20,10 @@ type PortfolioIndexProps = {
 export async function generateMetadata({ searchParams }: PortfolioIndexProps): Promise<Metadata> {
   const { page: pageParam } = await searchParams
   const { page } = paginate(portfolioProjects, parsePageParam(pageParam), PER_PAGE)
-  const title = page > 1 ? `Portfolio — Page ${page} | Mahmoud Awaleh` : "Portfolio | Mahmoud Awaleh"
+  const title =
+    page > 1
+      ? `Portfolio — Page ${page} | ${identity.organization.name}`
+      : `Portfolio | ${identity.organization.name}`
   const description =
     "Selected work across government branding, security documents, editorial publishing and sports identity, with case studies for detailed projects."
   const canonical = pageHref("/portfolio", page)

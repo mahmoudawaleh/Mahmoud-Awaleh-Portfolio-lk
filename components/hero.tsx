@@ -4,6 +4,11 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, ExternalLink } from "lucide-react"
 import Image from "next/image"
 
+import { identity } from "@/lib/identity"
+
+const { organization, positioning, principles, links } = identity
+const motto = `${principles[0]}  ${principles[1]}`
+
 export default function Hero() {
   const handleContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
@@ -18,21 +23,23 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-8">
             <div className="space-y-5">
-              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#D4AF37]">
+              <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
                 <span className="h-px w-8 bg-[#D4AF37]" />
-                M2 Consulting · Independent Practice
+                {organization.name} · Independent practice
               </p>
               <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                Mahmoud Awaleh
-                <span className="mt-3 block text-[#D4AF37]">Digital Architect &amp; Sovereign Innovation Strategist</span>
+                {organization.founder}
+                <span className="mt-4 block text-lg font-medium leading-snug tracking-normal text-[#D4AF37] sm:text-xl lg:text-2xl">
+                  {positioning.line}
+                </span>
               </h1>
               <p className="max-w-xl text-xs font-medium uppercase leading-6 tracking-[0.16em] text-white/55">
-                Strategy · Policy · Technology · Infrastructure · Investment Enablement
+                {motto}
               </p>
               <p className="max-w-2xl text-base leading-8 text-white/70 sm:text-lg">
                 I design and build digital systems that turn institutional knowledge, public services, and complex ideas into usable, trustworthy infrastructure.
               </p>
-              <p className="text-sm text-white/50">Hargeisa · Republic of Somaliland</p>
+              <p className="text-sm text-white/50">{organization.location}</p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -43,7 +50,7 @@ export default function Hero() {
                 size="lg"
                 variant="outline"
                 className="border-white/20 bg-white/[0.04] text-white hover:bg-white/10 hover:text-white"
-                onClick={() => window.open("https://github.com/mahmoudawaleh", "_blank", "noopener,noreferrer")}
+                onClick={() => window.open(links.github, "_blank", "noopener,noreferrer")}
               >
                 Explore GitHub <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
@@ -69,15 +76,15 @@ export default function Hero() {
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-3">
               <Image
                 src="/images/mahmoud-formal.jpg"
-                alt="Portrait of Mahmoud Awaleh"
+                alt={`Portrait of ${organization.founder}`}
                 width={960}
                 height={950}
                 className="h-auto w-full rounded-[1.5rem] object-cover"
                 priority
               />
               <div className="px-3 pb-3 pt-5">
-                <p className="text-lg font-semibold text-white">M2 Consulting</p>
-                <p className="mt-1 text-sm text-white/55">Strategy · Policy · Technology · Infrastructure</p>
+                <p className="text-lg font-semibold text-white">{organization.name}</p>
+                <p className="mt-1 text-sm leading-6 text-white/55">{positioning.line}</p>
               </div>
             </div>
           </div>

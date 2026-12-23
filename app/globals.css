@@ -3,7 +3,14 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-krub), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-lexend), var(--font-krub), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer utilities {
