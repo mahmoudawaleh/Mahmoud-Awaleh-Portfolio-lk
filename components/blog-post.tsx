@@ -3,9 +3,11 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock, Share2, ExternalLink, ArrowLeft } from "lucide-react"
+import { Calendar, Clock, ExternalLink, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+
+import ShareButton from "@/components/share-button"
 
 export default function BlogPost() {
   const post = {
@@ -122,12 +124,7 @@ export default function BlogPost() {
             <div className="mt-12 pt-8 border-t border-gray-200">
               <div className="flex items-center justify-between">
                 <p className="font-medium text-gray-900">Share this post</p>
-                <div className="flex space-x-2">
-                  <Button size="sm" variant="outline" className="rounded-full w-10 h-10 p-0">
-                    <Share2 className="w-4 h-4" />
-                    <span className="sr-only">Share</span>
-                  </Button>
-                </div>
+                <ShareButton title={post.title} />
               </div>
             </div>
           </div>
@@ -167,8 +164,9 @@ export default function BlogPost() {
                 <h3 className="text-lg font-semibold mb-2">About the Author</h3>
                 <p className="text-gray-600 mb-4">
                   Mahmoud Mohamed Awaleh is a seasoned communication and creative professional with over 15 years of
-                  experience in graphic design, marketing, and public relations. He currently serves as the PR &
-                  Communications Director at the Somaliland Civil Service Commission.
+                  experience in graphic design, marketing, and public relations. He previously served as PR &
+                  Communications Director at the Somaliland Civil Service Commission and now leads M2 Creative &
+                  Consulting.
                 </p>
                 <Link href="/#about" className="text-purple-600 hover:text-purple-700 font-medium">
                   Learn more

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { permanentRedirect } from "next/navigation"
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock } from "lucide-react"
 
 import PageIntro from "@/components/page-intro"
@@ -8,9 +9,8 @@ import PageShell from "@/components/page-shell"
 import Pagination from "@/components/ui/pagination"
 import { blogPosts } from "@/lib/content"
 import { identity } from "@/lib/identity"
-import { pageHref, paginate, parsePageParam } from "@/lib/pagination"
-
-const PER_PAGE = 3
+import { pageHref, resolvePagination } from "@/lib/pagination"
+import { BLOG_PER_PAGE } from "@/lib/site"
 
 type BlogIndexProps = {
   searchParams: Promise<{ page?: string | string[] }>
@@ -18,10 +18,12 @@ type BlogIndexProps = {
 
 export async function generateMetadata({ searchParams }: BlogIndexProps): Promise<Metadata> {
   const { page: pageParam } = await searchParams
-  const { page } = paginate(blogPosts, parsePageParam(pageParam), PER_PAGE)
-  const title = page > 1 ? `Writing — Page ${page} | ${identity.organization.name}` : `Writing | ${identity.organization.name}`
+  const { result, canonical } = resolvePagination(blogPosts, pageParam, BLOG_PER_PAGE, "/blog")
+  const title =
+    result.page > 1
+      ? `Writing — Page ${result.page} | ${identity.organization.name}`
+      : `Writing | ${identity.organization.name}`
   const description = `Essays and field notes on design, AI tools and government communication by ${identity.organization.founder}, founder of ${identity.organization.name}.`
-  const canonical = pageHref("/blog", page)
 
   return {
     title,
@@ -34,7 +36,9 @@ export async function generateMetadata({ searchParams }: BlogIndexProps): Promis
 
 export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
   const { page: pageParam } = await searchParams
-  const result = paginate(blogPosts, parsePageParam(pageParam), PER_PAGE)
+  const { result, canonical, shouldRedirect } = resolvePagination(blogPosts, pageParam, BLOG_PER_PAGE, "/blog")
+
+  if (shouldRedirect) permanentRedirect(canonical)
 
   return (
     <PageShell>

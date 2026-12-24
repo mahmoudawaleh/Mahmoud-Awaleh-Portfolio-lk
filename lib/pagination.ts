@@ -10,10 +10,19 @@ export type PaginatedResult<T> = {
   hasNext: boolean
 }
 
+export type ResolvedPagination<T> = {
+  result: PaginatedResult<T>
+  canonical: string
+  shouldRedirect: boolean
+}
+
+const POSITIVE_INTEGER = /^[1-9]\d*$/
+
 export function parsePageParam(value: string | string[] | undefined): number {
   const raw = Array.isArray(value) ? value[0] : value
-  const parsed = Number.parseInt(raw ?? "", 10)
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1
+  if (!raw || !POSITIVE_INTEGER.test(raw)) return 1
+  const parsed = Number.parseInt(raw, 10)
+  return Number.isSafeInteger(parsed) ? parsed : 1
 }
 
 export function paginate<T>(items: T[], requestedPage: number, perPage: number): PaginatedResult<T> {
@@ -39,4 +48,26 @@ export function paginate<T>(items: T[], requestedPage: number, perPage: number):
 
 export function pageHref(basePath: string, page: number): string {
   return page <= 1 ? basePath : `${basePath}?page=${page}`
+}
+
+/**
+ * Resolves a requested page against the collection and reports whether the request URL is
+ * already the canonical one. Malformed, out-of-range and `?page=1` requests redirect to the
+ * canonical href so every collection has exactly one URL per page.
+ */
+export function resolvePagination<T>(
+  items: T[],
+  pageParam: string | string[] | undefined,
+  perPage: number,
+  basePath: string,
+): ResolvedPagination<T> {
+  const raw = Array.isArray(pageParam) ? pageParam[0] : pageParam
+  const requestedPage = parsePageParam(raw)
+  const result = paginate(items, requestedPage, perPage)
+  const canonical = pageHref(basePath, result.page)
+
+  const isCanonical =
+    raw === undefined ? result.page === 1 : raw === String(result.page) && result.page > 1
+
+  return { result, canonical, shouldRedirect: !isCanonical }
 }

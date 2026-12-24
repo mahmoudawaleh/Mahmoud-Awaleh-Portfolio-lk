@@ -1,15 +1,22 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { permanentRedirect } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 
 import PageIntro from "@/components/page-intro"
 import PageShell from "@/components/page-shell"
 import Pagination from "@/components/ui/pagination"
 import { identity } from "@/lib/identity"
-import { siteConfig, siteEntryKindLabels, getSiteEntries, getSiteGroups, type SiteEntry } from "@/lib/site"
-import { pageHref, paginate, parsePageParam } from "@/lib/pagination"
+import {
+  siteConfig,
+  siteEntryKindLabels,
+  getSiteEntries,
+  getSiteGroups,
+  SITEMAP_PER_PAGE,
+  type SiteEntry,
+} from "@/lib/site"
+import { pageHref, resolvePagination } from "@/lib/pagination"
 
-const PER_PAGE = 5
 const PER_PAGE_PARAM = "page"
 
 type SitemapPageProps = {
@@ -27,11 +34,12 @@ function displayHref(entry: SiteEntry): string {
 
 export async function generateMetadata({ searchParams }: SitemapPageProps): Promise<Metadata> {
   const { page: pageParam } = await searchParams
-  const entries = getSiteEntries()
-  const { page } = paginate(entries, parsePageParam(pageParam), PER_PAGE)
-  const title = page > 1 ? `Sitemap — Page ${page} | ${identity.organization.name}` : `Sitemap | ${identity.organization.name}`
+  const { result, canonical } = resolvePagination(getSiteEntries(), pageParam, SITEMAP_PER_PAGE, "/sitemap")
+  const title =
+    result.page > 1
+      ? `Sitemap — Page ${result.page} | ${identity.organization.name}`
+      : `Sitemap | ${identity.organization.name}`
   const description = `Every page, section and destination on ${siteConfig.url.replace(/^https?:\/\//, "")}, in one paginated index.`
-  const canonical = pageHref("/sitemap", page)
 
   return {
     title,
@@ -46,7 +54,10 @@ export default async function SitemapPage({ searchParams }: SitemapPageProps) {
   const { page: pageParam } = await searchParams
   const entries = getSiteEntries()
   const groups = getSiteGroups()
-  const result = paginate(entries, parsePageParam(pageParam), PER_PAGE)
+  const { result, canonical, shouldRedirect } = resolvePagination(entries, pageParam, SITEMAP_PER_PAGE, "/sitemap")
+
+  if (shouldRedirect) permanentRedirect(canonical)
+
   const xmlSitemapHref = "/sitemap.xml"
 
   return (
@@ -55,7 +66,7 @@ export default async function SitemapPage({ searchParams }: SitemapPageProps) {
         <PageIntro
           eyebrow="Sitemap"
           title="Every destination on this site, in one index."
-          description="Pages, homepage sections, writing, case studies and external profiles — each labelled by type and reachable in one click."
+          description="Every page, paginated index page, homepage section, article, case study, profile and machine-readable file — each labelled by type and reachable in one click."
           meta={
             result.totalItems > 0
               ? `${result.startIndex}–${result.endIndex} of ${result.totalItems} destinations · Page ${result.page} of ${result.totalPages}`
@@ -85,18 +96,19 @@ export default async function SitemapPage({ searchParams }: SitemapPageProps) {
         ) : (
           <ol className="mt-10 border-b border-border">
             {result.items.map((entry) => {
-              const linkProps = entry.external
+              const isAnchor = Boolean(entry.external || entry.file)
+              const anchorProps = entry.external
                 ? { href: entry.href, target: "_blank", rel: "noopener noreferrer" }
                 : { href: entry.href }
 
               return (
                 <li key={entry.key} className="border-t border-border">
-                  {entry.external ? (
-                    <a {...linkProps} className="group block rounded-sm py-6">
+                  {isAnchor ? (
+                    <a {...anchorProps} className="group block rounded-sm py-6">
                       <EntryRow entry={entry} />
                     </a>
                   ) : (
-                    <Link {...linkProps} className="group block rounded-sm py-6">
+                    <Link href={entry.href} className="group block rounded-sm py-6">
                       <EntryRow entry={entry} />
                     </Link>
                   )}
@@ -123,7 +135,8 @@ export default async function SitemapPage({ searchParams }: SitemapPageProps) {
           <a href={identity.links.identity} className="text-primary underline-offset-4 hover:underline">
             identity registry
           </a>{" "}
-          — {result.totalItems} destinations, {PER_PAGE} per page via the{" "}
+          — all {result.totalItems} destinations across {result.totalPages} pages, including every paginated index
+          page, with {SITEMAP_PER_PAGE} per page via the{" "}
           <span className="font-mono text-foreground">?{PER_PAGE_PARAM}=</span> parameter.
         </p>
       </div>

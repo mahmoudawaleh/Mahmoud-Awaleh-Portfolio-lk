@@ -22,6 +22,18 @@ export type PortfolioProject = {
   caseStudyHref?: string
 }
 
+export function getBlogPost(slug: string): BlogPost {
+  const post = blogPosts.find((entry) => entry.slug === slug)
+  if (!post) throw new Error(`Unknown blog post: ${slug}`)
+  return post
+}
+
+export function getPortfolioProject(slug: string): PortfolioProject {
+  const project = portfolioProjects.find((entry) => entry.slug === slug)
+  if (!project) throw new Error(`Unknown portfolio project: ${slug}`)
+  return project
+}
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "gemini-creative-exploration",

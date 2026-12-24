@@ -61,7 +61,7 @@ export default function Pagination({
       aria-label={label}
       className={cn("flex flex-col items-center gap-4 border-t border-border pt-6 sm:flex-row sm:justify-between", className)}
     >
-      <p className="text-sm text-muted-foreground">
+      <p aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">
         Page <span className="font-medium text-foreground">{currentPage}</span> of{" "}
         <span className="font-medium text-foreground">{totalPages}</span>
       </p>
@@ -69,12 +69,21 @@ export default function Pagination({
       <ul className="flex flex-wrap items-center justify-center gap-1.5">
         <li>
           {currentPage > 1 ? (
-            <Link href={hrefForPage(currentPage - 1)} rel="prev" aria-label="Previous page" className={interactiveItemClass}>
+            <Link
+              href={hrefForPage(currentPage - 1)}
+              rel="prev"
+              aria-label={`Previous page, page ${currentPage - 1} of ${totalPages}`}
+              className={interactiveItemClass}
+            >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               <span className="ml-1 hidden sm:inline">Previous</span>
             </Link>
           ) : (
-            <span aria-disabled="true" className={cn(baseItemClass, "border-border/50 text-muted-foreground/50")}>
+            <span
+              aria-disabled="true"
+              aria-label="Previous page, unavailable"
+              className={cn(baseItemClass, "cursor-not-allowed border-border/50 text-muted-foreground/50")}
+            >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               <span className="ml-1 hidden sm:inline">Previous</span>
             </span>
@@ -106,12 +115,21 @@ export default function Pagination({
 
         <li>
           {currentPage < totalPages ? (
-            <Link href={hrefForPage(currentPage + 1)} rel="next" aria-label="Next page" className={interactiveItemClass}>
+            <Link
+              href={hrefForPage(currentPage + 1)}
+              rel="next"
+              aria-label={`Next page, page ${currentPage + 1} of ${totalPages}`}
+              className={interactiveItemClass}
+            >
               <span className="mr-1 hidden sm:inline">Next</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           ) : (
-            <span aria-disabled="true" className={cn(baseItemClass, "border-border/50 text-muted-foreground/50")}>
+            <span
+              aria-disabled="true"
+              aria-label="Next page, unavailable"
+              className={cn(baseItemClass, "cursor-not-allowed border-border/50 text-muted-foreground/50")}
+            >
               <span className="mr-1 hidden sm:inline">Next</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </span>

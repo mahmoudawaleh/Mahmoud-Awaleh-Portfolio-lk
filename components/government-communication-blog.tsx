@@ -3,9 +3,11 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock, Share2, ArrowLeft, Globe, MessageSquare, Smartphone, Rocket } from "lucide-react"
+import { Calendar, Clock, ArrowLeft, Globe, MessageSquare, Smartphone, Rocket } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+
+import ShareButton from "@/components/share-button"
 
 export default function GovernmentCommunicationBlog() {
   const post = {
@@ -94,7 +96,7 @@ export default function GovernmentCommunicationBlog() {
                   <MessageSquare className="w-6 h-6 text-blue-600 mr-3 mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
-                      🛰️ From One-Way Broadcast to Two-Way Dialogue
+                      From One-Way Broadcast to Two-Way Dialogue
                     </h3>
                     <p className="text-gray-700 leading-relaxed">
                       Gone are the days when government communication meant occasional press releases and state media
@@ -117,7 +119,7 @@ export default function GovernmentCommunicationBlog() {
                   <Smartphone className="w-6 h-6 text-green-600 mr-3 mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
-                      📲 Embracing Digital Tools: Not Just Trends, But Transformation
+                      Embracing Digital Tools: Not Just Trends, But Transformation
                     </h3>
                     <p className="text-gray-700 leading-relaxed">
                       AI, chatbots, and automation are revolutionizing how we communicate. For CSC, I led the
@@ -136,7 +138,7 @@ export default function GovernmentCommunicationBlog() {
                 <div className="flex items-start">
                   <Globe className="w-6 h-6 text-purple-600 mr-3 mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">🌍 Local Voice, Global Standards</h3>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">Local Voice, Global Standards</h3>
                     <p className="text-gray-700 leading-relaxed">
                       Somaliland's government institutions have a unique story to tell. By applying international
                       standards—like those from South Africa's government UX models—and blending them with local
@@ -156,7 +158,7 @@ export default function GovernmentCommunicationBlog() {
                   <Rocket className="w-6 h-6 text-orange-600 mr-3 mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
-                      🚀 What's Next: A Digital Ecosystem for Good Governance
+                      What&apos;s Next: A Digital Ecosystem for Good Governance
                     </h3>
                     <p className="text-gray-700 leading-relaxed mb-4">
                       Looking ahead, the future of government communication lies in:
@@ -189,7 +191,7 @@ export default function GovernmentCommunicationBlog() {
               <hr className="my-8 border-gray-200" />
 
               <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="text-lg font-bold text-gray-900 mb-3">💭 Final Thought:</h3>
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Final Thought:</h3>
                 <p className="text-gray-700 leading-relaxed italic">
                   As Director of PR & Communications at CSC Somaliland and a creative strategist, I believe the digital
                   age is not a threat to public institutions—it's an opportunity. An opportunity to listen more, serve
@@ -219,12 +221,7 @@ export default function GovernmentCommunicationBlog() {
             <div className="mt-12 pt-8 border-t border-gray-200">
               <div className="flex items-center justify-between">
                 <p className="font-medium text-gray-900">Share this post</p>
-                <div className="flex space-x-2">
-                  <Button size="sm" variant="outline" className="rounded-full w-10 h-10 p-0">
-                    <Share2 className="w-4 h-4" />
-                    <span className="sr-only">Share</span>
-                  </Button>
-                </div>
+                <ShareButton title={post.title} />
               </div>
             </div>
           </div>
@@ -265,10 +262,10 @@ export default function GovernmentCommunicationBlog() {
               <div>
                 <h3 className="text-lg font-semibold mb-2">About the Author</h3>
                 <p className="text-gray-600 mb-4">
-                  Mahmoud Mohamed Awaleh serves as PR & Communications Director at the Somaliland Civil Service
-                  Commission, where he leads digital transformation initiatives and strategic communication efforts.
-                  With over 15 years of experience in design and communications, he specializes in bridging the gap
-                  between government institutions and citizens through innovative digital solutions.
+                  Mahmoud Mohamed Awaleh previously served as PR & Communications Director at the Somaliland Civil
+                  Service Commission, where he led digital transformation initiatives and strategic communication
+                  efforts. With over 15 years of experience in design and communications, he specializes in bridging
+                  the gap between government institutions and citizens through practical digital systems.
                 </p>
                 <Link href="/#about" className="text-purple-600 hover:text-purple-700 font-medium">
                   Learn more about Mahmoud

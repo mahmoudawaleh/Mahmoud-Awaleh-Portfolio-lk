@@ -261,12 +261,14 @@ export default function SportsLogosGallery() {
 
         {/* Call to Action */}
         <div className="text-center">
-          <Button size="lg" className="bg-purple-600 hover:bg-purple-700">
-            <ExternalLink className="mr-2 w-4 h-4" />
-            View Full Project
+          <Button size="lg" className="bg-purple-600 hover:bg-purple-700" asChild>
+            <Link href="/portfolio">
+              <ArrowLeft className="mr-2 w-4 h-4" />
+              Back to portfolio
+            </Link>
           </Button>
           <p className="text-gray-600 mt-4 text-sm">
-            Explore the complete collection of redesigned sports logos and their applications
+            Explore the complete collection of selected work and case studies
           </p>
         </div>
       </div>

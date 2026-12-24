@@ -233,18 +233,25 @@ export default function MagazineGallery() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <Button
-                    className="bg-purple-600 hover:bg-purple-700"
-                    onClick={() =>
-                      window.open("https://drive.google.com/drive/folders/1dI1-QKDL5cmFDz-hvdxCBxF7vNUvxffr", "_blank")
-                    }
-                  >
-                    <ExternalLink className="mr-2 w-4 h-4" />
-                    Read Online
+                  <Button className="bg-purple-600 hover:bg-purple-700" asChild>
+                    <a
+                      href="https://drive.google.com/drive/folders/1dI1-QKDL5cmFDz-hvdxCBxF7vNUvxffr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="mr-2 w-4 h-4" />
+                      Read Online
+                    </a>
                   </Button>
-                  <Button variant="outline">
-                    <Download className="mr-2 w-4 h-4" />
-                    Download PDF
+                  <Button variant="outline" asChild>
+                    <a
+                      href="https://drive.google.com/drive/folders/1dI1-QKDL5cmFDz-hvdxCBxF7vNUvxffr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Download className="mr-2 w-4 h-4" />
+                      Open Archive
+                    </a>
                   </Button>
                 </div>
               </div>
@@ -342,15 +349,15 @@ export default function MagazineGallery() {
 
         {/* Call to Action */}
         <div className="text-center">
-          <Button
-            size="lg"
-            className="bg-purple-600 hover:bg-purple-700"
-            onClick={() =>
-              window.open("https://drive.google.com/drive/folders/1dI1-QKDL5cmFDz-hvdxCBxF7vNUvxffr", "_blank")
-            }
-          >
-            <ExternalLink className="mr-2 w-4 h-4" />
-            Access Complete Collection
+          <Button size="lg" className="bg-purple-600 hover:bg-purple-700" asChild>
+            <a
+              href="https://drive.google.com/drive/folders/1dI1-QKDL5cmFDz-hvdxCBxF7vNUvxffr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ExternalLink className="mr-2 w-4 h-4" />
+              Access Complete Collection
+            </a>
           </Button>
           <p className="text-gray-600 mt-4 text-sm">
             Download and read all quarterly issues from the official Google Drive archive

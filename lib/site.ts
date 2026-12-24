@@ -1,5 +1,10 @@
 import { blogPosts, portfolioProjects } from "@/lib/content"
 import { identity } from "@/lib/identity"
+import { pageHref } from "@/lib/pagination"
+
+export const BLOG_PER_PAGE = 3
+export const PORTFOLIO_PER_PAGE = 4
+export const SITEMAP_PER_PAGE = 5
 
 export const siteConfig = {
   name: identity.organization.name,
@@ -108,6 +113,8 @@ export type SiteEntry = {
   kind: SiteEntryKind
   group: string
   external?: boolean
+  /** Internal non-HTML resource (JSON, XML, TXT) that must be linked as a plain anchor. */
+  file?: boolean
 }
 
 export type SiteGroup = {
@@ -115,7 +122,22 @@ export type SiteGroup = {
   count: number
 }
 
-export function getSiteEntries(): SiteEntry[] {
+export type PaginatedIndex = {
+  basePath: string
+  label: string
+  totalItems: number
+  perPage: number
+  totalPages: number
+}
+
+function totalPagesFor(totalItems: number, perPage: number): number {
+  return Math.max(1, Math.ceil(totalItems / perPage))
+}
+
+const blogTotalPages = totalPagesFor(blogPosts.length, BLOG_PER_PAGE)
+const portfolioTotalPages = totalPagesFor(portfolioProjects.length, PORTFOLIO_PER_PAGE)
+
+function getBaseSiteEntries(): SiteEntry[] {
   const pages: SiteEntry[] = [
     {
       key: "page-home",
@@ -148,14 +170,6 @@ export function getSiteEntries(): SiteEntry[] {
       href: "/sitemap",
       kind: "page",
       group: "Pages",
-    },
-    {
-      key: "registry-identity",
-      title: "M2 identity registry",
-      description: "Machine-readable name, positioning, principles, links, brand and standards for M2 Creative & Consulting.",
-      href: identity.links.identity,
-      kind: "registry",
-      group: "Machine-readable",
     },
   ]
 
@@ -201,7 +215,112 @@ export function getSiteEntries(): SiteEntry[] {
     external: true,
   }))
 
-  return [...pages, ...sections, ...articles, ...caseStudies, ...profiles]
+  const machineReadable: SiteEntry[] = [
+    {
+      key: "registry-identity",
+      title: "M2 identity registry",
+      description: "Machine-readable name, positioning, principles, links, brand and standards for M2 Creative & Consulting.",
+      href: identity.links.identity,
+      kind: "registry",
+      group: "Machine-readable",
+      file: true,
+    },
+    {
+      key: "registry-sitemap-xml",
+      title: "XML sitemap",
+      description: "Crawler sitemap listing every indexable page, case study, article and paginated index page.",
+      href: "/sitemap.xml",
+      kind: "registry",
+      group: "Machine-readable",
+      file: true,
+    },
+    {
+      key: "registry-robots",
+      title: "Robots.txt",
+      description: "Crawler directives that allow indexing and point to the XML sitemap.",
+      href: "/robots.txt",
+      kind: "registry",
+      group: "Machine-readable",
+      file: true,
+    },
+  ]
+
+  return [...pages, ...sections, ...articles, ...caseStudies, ...profiles, ...machineReadable]
+}
+
+// Paginated index pages are part of the sitemap, including the sitemap's own pages, so the
+// number of sitemap pages is resolved to a fixed point before the entries are built.
+function getSitemapTotals() {
+  const baseCount = getBaseSiteEntries().length
+  const otherIndexPages = Math.max(0, blogTotalPages - 1) + Math.max(0, portfolioTotalPages - 1)
+  let sitemapTotalPages = 1
+
+  for (let pass = 0; pass < 8; pass += 1) {
+    const totalItems = baseCount + otherIndexPages + (sitemapTotalPages - 1)
+    const nextTotalPages = totalPagesFor(totalItems, SITEMAP_PER_PAGE)
+    if (nextTotalPages === sitemapTotalPages) break
+    sitemapTotalPages = nextTotalPages
+  }
+
+  const totalItems = baseCount + otherIndexPages + (sitemapTotalPages - 1)
+  return { totalItems, totalPages: sitemapTotalPages }
+}
+
+export function getPaginatedIndexes(): PaginatedIndex[] {
+  const sitemapTotals = getSitemapTotals()
+
+  return [
+    { basePath: "/blog", label: "Writing", totalItems: blogPosts.length, perPage: BLOG_PER_PAGE, totalPages: blogTotalPages },
+    {
+      basePath: "/portfolio",
+      label: "Portfolio",
+      totalItems: portfolioProjects.length,
+      perPage: PORTFOLIO_PER_PAGE,
+      totalPages: portfolioTotalPages,
+    },
+    { basePath: "/sitemap", label: "Sitemap", totalItems: sitemapTotals.totalItems, perPage: SITEMAP_PER_PAGE, totalPages: sitemapTotals.totalPages },
+  ]
+}
+
+export function getPaginatedIndexPaths(): { basePath: string; label: string; page: number; totalPages: number; href: string }[] {
+  return getPaginatedIndexes().flatMap((index) =>
+    Array.from({ length: Math.max(0, index.totalPages - 1) }, (_, offset) => {
+      const page = offset + 2
+      return {
+        basePath: index.basePath,
+        label: index.label,
+        page,
+        totalPages: index.totalPages,
+        href: pageHref(index.basePath, page),
+      }
+    }),
+  )
+}
+
+function getPaginationEntries(): SiteEntry[] {
+  return getPaginatedIndexes().flatMap((index) =>
+    Array.from({ length: Math.max(0, index.totalPages - 1) }, (_, offset) => {
+      const page = offset + 2
+      return {
+        key: `pagination-${index.basePath.replace(/^\//, "")}-${page}`,
+        title: `${index.label} — Page ${page}`,
+        description: `Page ${page} of ${index.totalPages} in the paginated ${index.label.toLowerCase()} index.`,
+        href: pageHref(index.basePath, page),
+        kind: "page" as const,
+        group: "Index pages",
+      }
+    }),
+  )
+}
+
+export function getSiteEntries(): SiteEntry[] {
+  const base = getBaseSiteEntries()
+  const pagination = getPaginationEntries()
+
+  // Keep the paginated index pages directly after the primary pages so the index reads in
+  // navigation order: pages, their pages, then sections, writing, case studies and profiles.
+  const pagesCount = base.filter((entry) => entry.group === "Pages").length
+  return [...base.slice(0, pagesCount), ...pagination, ...base.slice(pagesCount)]
 }
 
 export function getSiteGroups(): SiteGroup[] {
