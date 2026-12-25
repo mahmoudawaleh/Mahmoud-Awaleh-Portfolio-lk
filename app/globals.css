@@ -167,6 +167,143 @@ h4 {
   }
 }
 
+/* Cover Deck — 3D cover-flow carousel (components/ui/cover-deck.tsx). */
+.cover-deck {
+  --cd-card: clamp(168px, 46vw, 232px);
+  --cd-gap: calc(var(--cd-card) * 0.56);
+  --cd-lift: calc(var(--cd-card) * 0.05);
+  --cd-depth: 150px;
+  --cd-angle: 34deg;
+  --cd-shrink: 0.075;
+  --cd-perspective: 1500px;
+  --cd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cf-shadow: 0 34px 70px rgba(0, 0, 0, 0.9), 0 12px 26px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .cover-deck {
+    --cd-card: clamp(220px, 30vw, 280px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cover-deck {
+    --cd-card: clamp(260px, 21vw, 320px);
+  }
+}
+
+.cover-deck__viewport {
+  position: relative;
+  height: var(--cd-card);
+  margin-bottom: calc(var(--cd-card) * 0.46);
+  border-radius: 16px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cover-deck__viewport[data-dragging] {
+  cursor: grabbing;
+}
+
+.cover-deck__viewport:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 6px;
+}
+
+.cover-deck__stage {
+  position: absolute;
+  inset: 0;
+  perspective: var(--cd-perspective);
+  perspective-origin: 50% 45%;
+}
+
+.cover-deck__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cd-card);
+  height: var(--cd-card);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) translateX(calc(var(--offset, 0) * var(--cd-gap)))
+    translateY(calc(var(--abs, 0) * var(--cd-lift))) translateZ(calc(var(--abs, 0) * var(--cd-depth) * -1))
+    rotateY(calc(var(--offset, 0) * var(--cd-angle) * -1)) scale(calc(1 - var(--abs, 0) * var(--cd-shrink)));
+  opacity: clamp(0, calc(1.05 - max(0, var(--abs, 0) - 1.6) * 0.75), 1);
+  transition: transform 640ms var(--cd-ease), opacity 420ms var(--cd-ease);
+  will-change: transform, opacity;
+}
+
+.cover-deck__viewport[data-dragging] .cover-deck__card {
+  transition: none;
+}
+
+.cover-deck__viewport:not([data-dragging]) .cover-deck__card:not([data-active]) {
+  cursor: pointer;
+}
+
+.cover-deck__face,
+.cover-deck__reflection {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #171a1c;
+}
+
+.cover-deck__face {
+  box-shadow: var(--cf-shadow);
+  transition: box-shadow 480ms var(--cd-ease);
+}
+
+.cover-deck__card[data-active] .cover-deck__face {
+  box-shadow: var(--cf-shadow), 0 0 0 1px rgba(212, 175, 55, 0.4);
+}
+
+.cover-deck__face img,
+.cover-deck__reflection img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.cover-deck__reflection {
+  top: 100%;
+  height: 100%;
+  transform: scaleY(-1);
+  opacity: var(--cd-reflection, 0.2);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.32) 28%, transparent 52%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.32) 28%, transparent 52%);
+}
+
+.cover-deck__caption {
+  text-align: center;
+}
+
+.cover-deck__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cover-deck__subtitle {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: #a1a1aa;
+}
+
+.cover-deck__hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
 .portfolio-site {
   overflow-x: clip;
 }
