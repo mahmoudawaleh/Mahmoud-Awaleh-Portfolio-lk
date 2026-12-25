@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { permanentRedirect } from "next/navigation"
 import { ArrowRight } from "lucide-react"
 
 import PageIntro from "@/components/page-intro"
@@ -8,10 +9,9 @@ import PageShell from "@/components/page-shell"
 import Pagination from "@/components/ui/pagination"
 import { portfolioProjects } from "@/lib/content"
 import { identity } from "@/lib/identity"
-import { pageHref, paginate, parsePageParam } from "@/lib/pagination"
+import { pageHref, resolvePagination } from "@/lib/pagination"
+import { PORTFOLIO_PER_PAGE } from "@/lib/site"
 import { cn } from "@/lib/utils"
-
-const PER_PAGE = 4
 
 type PortfolioIndexProps = {
   searchParams: Promise<{ page?: string | string[] }>
@@ -19,14 +19,18 @@ type PortfolioIndexProps = {
 
 export async function generateMetadata({ searchParams }: PortfolioIndexProps): Promise<Metadata> {
   const { page: pageParam } = await searchParams
-  const { page } = paginate(portfolioProjects, parsePageParam(pageParam), PER_PAGE)
+  const { result, canonical } = resolvePagination(
+    portfolioProjects,
+    pageParam,
+    PORTFOLIO_PER_PAGE,
+    "/portfolio",
+  )
   const title =
-    page > 1
-      ? `Portfolio — Page ${page} | ${identity.organization.name}`
+    result.page > 1
+      ? `Portfolio — Page ${result.page} | ${identity.organization.name}`
       : `Portfolio | ${identity.organization.name}`
   const description =
     "Selected work across government branding, security documents, editorial publishing and sports identity, with case studies for detailed projects."
-  const canonical = pageHref("/portfolio", page)
 
   return {
     title,
@@ -39,7 +43,14 @@ export async function generateMetadata({ searchParams }: PortfolioIndexProps): P
 
 export default async function PortfolioIndexPage({ searchParams }: PortfolioIndexProps) {
   const { page: pageParam } = await searchParams
-  const result = paginate(portfolioProjects, parsePageParam(pageParam), PER_PAGE)
+  const { result, canonical, shouldRedirect } = resolvePagination(
+    portfolioProjects,
+    pageParam,
+    PORTFOLIO_PER_PAGE,
+    "/portfolio",
+  )
+
+  if (shouldRedirect) permanentRedirect(canonical)
 
   return (
     <PageShell>

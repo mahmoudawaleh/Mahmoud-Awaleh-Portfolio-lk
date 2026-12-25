@@ -167,6 +167,147 @@ h4 {
   }
 }
 
+/* Cover Deck — 3D cover-flow carousel (components/ui/cover-deck.tsx). */
+.cover-deck {
+  --cd-card: clamp(168px, 46vw, 232px);
+  --cd-gap: calc(var(--cd-card) * 0.56);
+  --cd-lift: calc(var(--cd-card) * 0.05);
+  --cd-depth: 150px;
+  --cd-angle: 34deg;
+  --cd-shrink: 0.075;
+  --cd-perspective: 1500px;
+  --cd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cf-shadow: 0 34px 70px rgba(0, 0, 0, 0.9), 0 12px 26px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .cover-deck {
+    --cd-card: clamp(220px, 30vw, 280px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cover-deck {
+    --cd-card: clamp(260px, 21vw, 320px);
+  }
+}
+
+.cover-deck__viewport {
+  position: relative;
+  height: var(--cd-card);
+  margin-bottom: calc(var(--cd-card) * 0.46);
+  border-radius: 16px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cover-deck__viewport[data-dragging] {
+  cursor: grabbing;
+}
+
+.cover-deck__viewport:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 6px;
+}
+
+.cover-deck__stage {
+  position: absolute;
+  inset: 0;
+  perspective: var(--cd-perspective);
+  perspective-origin: 50% 45%;
+}
+
+.cover-deck__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cd-card);
+  height: var(--cd-card);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) translateX(calc(var(--offset, 0) * var(--cd-gap)))
+    translateY(calc(var(--abs, 0) * var(--cd-lift))) translateZ(calc(var(--abs, 0) * var(--cd-depth) * -1))
+    rotateY(calc(var(--offset, 0) * var(--cd-angle) * -1)) scale(calc(1 - var(--abs, 0) * var(--cd-shrink)));
+  opacity: clamp(0, calc(1.05 - max(0, var(--abs, 0) - 1.6) * 0.75), 1);
+  transition: transform 640ms var(--cd-ease), opacity 420ms var(--cd-ease);
+  will-change: transform, opacity;
+}
+
+.cover-deck__viewport[data-dragging] .cover-deck__card {
+  transition: none;
+}
+
+.cover-deck__viewport:not([data-dragging]) .cover-deck__card:not([data-active]) {
+  cursor: pointer;
+}
+
+.cover-deck__face,
+.cover-deck__reflection {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #171a1c;
+}
+
+.cover-deck__face {
+  box-shadow: var(--cf-shadow);
+  transition: box-shadow 480ms var(--cd-ease);
+}
+
+.cover-deck__card[data-active] .cover-deck__face {
+  box-shadow: var(--cf-shadow), 0 0 0 1px rgba(212, 175, 55, 0.4);
+}
+
+.cover-deck__face img,
+.cover-deck__reflection img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.cover-deck__reflection {
+  top: 100%;
+  height: 100%;
+  transform: scaleY(-1);
+  opacity: var(--cd-reflection, 0.2);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.32) 28%, transparent 52%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.32) 28%, transparent 52%);
+}
+
+.cover-deck__caption {
+  text-align: center;
+}
+
+.cover-deck__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cover-deck__subtitle {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: #a1a1aa;
+}
+
+.cover-deck__hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.portfolio-site {
+  overflow-x: clip;
+}
+
 .portfolio-site > section {
   background: #09090B !important;
   border-top: 1px solid #27272A;
@@ -204,4 +345,158 @@ h4 {
 .portfolio-site > section:not(#home) [class~="border-black/10"],
 .portfolio-site > section:not(#home) [class~="border-gray-100"] {
   border-color: #27272A !important;
+}
+
+/* Theme bridge for legacy article and case-study components rendered inside PageShell. */
+.legacy-page {
+  background-color: #09090B;
+  color: #F4F4F5;
+}
+
+.legacy-page .bg-gray-50,
+.legacy-page .bg-gray-100 {
+  background-color: #09090B !important;
+  color: #F4F4F5;
+}
+
+.legacy-page .bg-white {
+  background-color: #101214 !important;
+  color: #F4F4F5;
+}
+
+.legacy-page .bg-white\/80 {
+  background-color: rgba(9, 9, 11, 0.85) !important;
+}
+
+.legacy-page .bg-gray-300 {
+  background-color: #3F3F46 !important;
+}
+
+.legacy-page .bg-red-100,
+.legacy-page .bg-blue-50,
+.legacy-page .bg-green-50,
+.legacy-page .bg-orange-50,
+.legacy-page .bg-purple-100,
+.legacy-page .bg-purple-50 {
+  background-color: #171A1C !important;
+  color: #F4F4F5 !important;
+}
+
+.legacy-page .border-gray-200,
+.legacy-page .border-gray-100,
+.legacy-page .border-blue-100 {
+  border-color: #27272A !important;
+}
+
+.legacy-page .text-gray-900,
+.legacy-page .text-gray-800,
+.legacy-page .text-gray-700 {
+  color: #F4F4F5 !important;
+}
+
+.legacy-page .text-gray-600,
+.legacy-page .text-gray-500,
+.legacy-page .text-gray-400,
+.legacy-page .text-purple-100,
+.legacy-page .text-purple-200 {
+  color: #A1A1AA !important;
+}
+
+.legacy-page .text-red-600,
+.legacy-page .text-red-800,
+.legacy-page .text-red-700,
+.legacy-page .text-blue-600,
+.legacy-page .text-blue-500,
+.legacy-page .text-orange-600,
+.legacy-page .text-green-600,
+.legacy-page .text-green-500 {
+  color: #D4AF37 !important;
+}
+
+.legacy-page .bg-blue-600,
+.legacy-page .bg-blue-700,
+.legacy-page .bg-blue-500,
+.legacy-page .bg-orange-500,
+.legacy-page .bg-green-500,
+.legacy-page .bg-green-600 {
+  background-color: #D4AF37 !important;
+  color: #171A1C !important;
+}
+
+.legacy-page .bg-red-600,
+.legacy-page .bg-red-700 {
+  background-color: #DA291C !important;
+  color: #FFFFFF !important;
+}
+
+.legacy-page [class*="from-[#F8F3E3]"] {
+  background-image: none !important;
+  background-color: #101214 !important;
+}
+
+.legacy-page .prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #D4D4D8;
+}
+
+.legacy-page .prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.legacy-page .prose h1,
+.legacy-page .prose h2,
+.legacy-page .prose h3,
+.legacy-page .prose h4 {
+  color: #F4F4F5;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.legacy-page .prose h2 {
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+}
+
+.legacy-page .prose h3 {
+  font-size: 1.25rem;
+}
+
+.legacy-page .prose p {
+  color: #D4D4D8;
+}
+
+.legacy-page .prose strong {
+  color: #F4F4F5;
+  font-weight: 600;
+}
+
+.legacy-page .prose a {
+  color: #D4AF37;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legacy-page .prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.legacy-page .prose ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.legacy-page .prose li {
+  margin-top: 0.5rem;
+}
+
+.legacy-page .prose li::marker {
+  color: #D4AF37;
+}
+
+.legacy-page .prose blockquote {
+  border-left: 3px solid #D4AF37;
+  padding-left: 1rem;
+  color: #A1A1AA;
 }

@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, Shield, Star, Eye, ArrowLeft } from "lucide-react"
+import { ChevronLeft, ChevronRight, Shield, Star, Eye, ArrowLeft, Bird, Swords } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -178,7 +178,7 @@ export default function CIMShowcase() {
                 <ul className="space-y-3 text-gray-600">
                   <li className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-red-600 font-semibold text-sm">🦅</span>
+                      <Bird className="h-3.5 w-3.5 text-red-600" aria-hidden="true" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-900">Golden Eagle</h4>
@@ -190,7 +190,7 @@ export default function CIMShowcase() {
                   </li>
                   <li className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-red-600 font-semibold text-sm">⚔️</span>
+                      <Swords className="h-3.5 w-3.5 text-red-600" aria-hidden="true" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-900">Crossed Rifles</h4>
@@ -201,7 +201,7 @@ export default function CIMShowcase() {
                   </li>
                   <li className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-red-600 font-semibold text-sm">⭐</span>
+                      <Star className="h-3.5 w-3.5 text-red-600" aria-hidden="true" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-900">Five-Pointed Star</h4>
@@ -284,9 +284,11 @@ export default function CIMShowcase() {
             This project represents the highest level of government security branding, requiring careful balance between
             public recognition and operational discretion.
           </p>
-          <Button size="lg" className="bg-red-600 hover:bg-red-700">
-            <Shield className="mr-2 w-5 h-5" />
-            View More Government Projects
+          <Button size="lg" className="bg-red-600 hover:bg-red-700" asChild>
+            <Link href="/portfolio">
+              <Shield className="mr-2 w-5 h-5" />
+              View More Government Projects
+            </Link>
           </Button>
         </div>
       </div>

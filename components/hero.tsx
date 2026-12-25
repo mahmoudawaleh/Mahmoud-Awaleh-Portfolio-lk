@@ -17,7 +17,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] pb-20 pt-32 text-[#F4F4F5] sm:pb-24"
+      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] pb-20 pt-14 text-[#F4F4F5] sm:pb-24 sm:pt-20"
     >
       <div className="container relative mx-auto px-4">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">

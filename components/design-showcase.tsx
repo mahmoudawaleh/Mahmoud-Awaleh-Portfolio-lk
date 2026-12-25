@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Palette, Monitor, FileText, Award, ChevronLeft, ChevronRight, Eye } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 
 export default function DesignShowcase() {
@@ -280,10 +281,13 @@ export default function DesignShowcase() {
                       <Button
                         size="sm"
                         variant="ghost"
+                        asChild
                         className="text-purple-600 hover:text-purple-700 hover:bg-purple-50 transition-colors duration-300"
                       >
-                        <Eye className="w-4 h-4 mr-2" />
-                        View Details
+                        <Link href="/portfolio">
+                          <Eye className="w-4 h-4 mr-2" />
+                          View Details
+                        </Link>
                       </Button>
                     </div>
                   </CardContent>
@@ -403,10 +407,13 @@ export default function DesignShowcase() {
                       <Button
                         size="sm"
                         variant="secondary"
+                        asChild
                         className="transform scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-500 delay-100"
                       >
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        View Project
+                        <Link href="/portfolio">
+                          <ExternalLink className="w-4 h-4 mr-2" />
+                          View Project
+                        </Link>
                       </Button>
                     </div>
                   </div>
@@ -493,10 +500,13 @@ export default function DesignShowcase() {
         >
           <Button
             size="lg"
+            asChild
             className="bg-purple-600 hover:bg-purple-700 transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
           >
-            <ExternalLink className="mr-2 w-5 h-5" />
-            View Complete Portfolio
+            <Link href="/portfolio">
+              <ExternalLink className="mr-2 w-5 h-5" />
+              View Complete Portfolio
+            </Link>
           </Button>
           <p className="text-gray-600 mt-4 text-sm">Explore the full range of design projects and creative solutions</p>
         </motion.div>

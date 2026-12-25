@@ -1,34 +1,34 @@
-"use client"
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { identity } from "@/lib/identity"
 
 export default function CallToAction() {
   return (
-    <section className="py-20 bg-gradient-to-r from-[#171A1C] to-[#0F7C38]">
-      <div className="container mx-auto px-4 text-center">
-        <div className="max-w-3xl mx-auto space-y-8">
-          <h2 className="text-4xl lg:text-5xl font-bold text-white">
-            Do you have Project Idea?
-            <br />
-            Let's discuss your project!
+    <section className="border-y border-border py-20">
+      <div className="container mx-auto px-4">
+        <div className="mx-auto max-w-3xl space-y-6 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Start a conversation</p>
+          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            Do you have a project idea? Let&apos;s discuss it.
           </h2>
-          <p className="text-xl text-purple-100 leading-relaxed">
-            Ready to transform your communication strategy and create impactful designs? Let's collaborate on meaningful
-            projects that make a difference for your organization and community.
+          <p className="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Ready to strengthen how your institution communicates, publishes or delivers services? Let&apos;s work
+            together on something useful.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="secondary" className="bg-white text-purple-600 hover:bg-gray-100">
-              Let's Work Together
-              <ArrowRight className="ml-2 w-4 h-4" />
+          <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+            <Button asChild size="lg">
+              <Link href="/#contact">
+                Let&apos;s work together
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-white text-white hover:bg-white hover:text-purple-600"
-              onClick={() => window.open("https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021", "_blank")}
-            >
-              View Complete Portfolio
+            <Button asChild size="lg" variant="outline">
+              <a href={identity.links.portfolio} target="_blank" rel="noopener noreferrer">
+                View complete portfolio
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </Button>
           </div>
         </div>

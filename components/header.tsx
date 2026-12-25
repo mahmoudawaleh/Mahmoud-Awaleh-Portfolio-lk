@@ -1,31 +1,33 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import { Button } from "@/components/ui/button"
+import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { identity } from "@/lib/identity"
+
+const { organization } = identity
+
+const navItems = [
+  { name: "Home", href: "/#home" },
+  { name: "About", href: "/#about" },
+  { name: "Work", href: "/#work" },
+  { name: "Portfolio", href: "/portfolio" },
+  { name: "Services", href: "/#services" },
+  { name: "Writing", href: "/blog" },
+  { name: "Contact", href: "/#contact" },
+]
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
-
-  const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Work", href: "#work" },
-    { name: "Portfolio", href: "#portfolio" },
-    { name: "Services", href: "#services" },
-    { name: "Blog", href: "#blog" },
-    { name: "Contact", href: "#contact" },
-  ]
 
   useEffect(() => {
     if (!isMenuOpen) return
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
         setIsMenuOpen(false)
         menuButtonRef.current?.focus()
       }
@@ -35,103 +37,84 @@ export default function Header() {
     return () => document.removeEventListener("keydown", handleKeyDown)
   }, [isMenuOpen])
 
-  const handleHireMe = () => {
-    const contactSection = document.getElementById("contact")
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" })
-    }
-    setIsMenuOpen(false)
-  }
+  const closeMenu = () => setIsMenuOpen(false)
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#09090B]/90 backdrop-blur-xl">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <a href="#home" className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2" aria-label={`${identity.organization.founder}, home`}>
-            <span
-              aria-hidden="true"
-              className="h-10 w-48 bg-contain bg-left bg-no-repeat invert mix-blend-screen sm:w-56"
-              style={{ backgroundImage: 'url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Dec%2014%2C%202026%2C%2012_19_36%20AM-si0YXZpjM2TErAhGrhftqK6J4KKOTy.jpg")' }}
-            />
-          </a>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
+      <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-3">
+        <Link
+          href="/"
+          aria-label={`${organization.name}, home`}
+          className="flex shrink-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/10 text-xs font-bold text-primary"
+          >
+            {organization.short_name}
+          </span>
+          <span className="hidden flex-col leading-tight sm:flex">
+            <span className="text-sm font-semibold">{organization.name}</span>
+            <span className="text-xs text-muted-foreground">{organization.founder}</span>
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
-              >
-                {item.name}
-              </a>
-            ))}
-          </nav>
-
-          <div className="hidden items-center gap-3 md:flex">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => window.open("https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021", "_blank", "noopener,noreferrer")}
+        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="inline-flex min-h-10 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              View Portfolio
-            </Button>
-            <Button size="sm" className="bg-purple-600 hover:bg-purple-700" onClick={handleHireMe}>
-              Hire Me
-            </Button>
-          </div>
+              {item.name}
+            </Link>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 md:hidden">
-            <button
-              type="button"
-              ref={menuButtonRef}
-              className="p-2"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+        <div className="hidden shrink-0 lg:flex">
+          <Button asChild size="sm">
+            <Link href="/#contact">Start a project</Link>
+          </Button>
         </div>
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav
-            ref={menuRef}
-            id="mobile-menu"
-            className="md:hidden mt-4 pb-4 border-t border-gray-100 dark:border-gray-800"
-            aria-label="Mobile navigation"
-          >
-            <div className="flex flex-col gap-4 pt-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </a>
-              ))}
-              <div className="flex flex-col gap-2 pt-4">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.open("https://issuu.com/mahmoudawaleh/docs/m2_portfolio_2021", "_blank", "noopener,noreferrer")}
-                >
-                  View Portfolio
-                </Button>
-                <Button size="sm" className="bg-purple-600 hover:bg-purple-700" onClick={handleHireMe}>
-                  Hire Me
-                </Button>
-              </div>
-            </div>
-          </nav>
-        )}
+        <button
+          type="button"
+          ref={menuButtonRef}
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        >
+          {isMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+        </button>
       </div>
+
+      {isMenuOpen ? (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile navigation"
+          className="border-t border-border bg-background lg:hidden"
+        >
+          <div className="container mx-auto flex flex-col gap-1 px-4 py-4">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={closeMenu}
+                className="inline-flex min-h-11 items-center rounded-md px-2 text-base text-foreground transition-colors hover:text-primary"
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Button asChild className="mt-3 w-full">
+              <Link href="/#contact" onClick={closeMenu}>
+                Start a project
+              </Link>
+            </Button>
+          </div>
+        </nav>
+      ) : null}
     </header>
   )
 }

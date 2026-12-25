@@ -1,5 +1,6 @@
 import Header from "@/components/header"
 import Hero from "@/components/hero"
+import CoverDeckSection from "@/components/cover-deck-section"
 import ProfileCard from "@/components/ui/profile-card"
 import About from "@/components/about"
 import WorkProcess from "@/components/work-process"
@@ -20,6 +21,7 @@ export default function HomePage() {
     <div id="main-content" className="portfolio-site min-h-screen bg-background text-foreground">
       <Header />
       <Hero />
+      <CoverDeckSection />
       <ProfileCard />
       <About />
       <WorkProcess />

@@ -74,8 +74,8 @@ export default function MagazineSection() {
           <Badge className="mb-4 bg-purple-100 text-purple-800 hover:bg-purple-200">Official Publication</Badge>
           <h2 className="text-4xl font-bold text-gray-900 mb-4">CSC Somaliland Magazine Collection</h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            As PR & Communications Director at the Somaliland Civil Service Commission, I lead the development and
-            publication of our quarterly magazine, showcasing government initiatives, reforms, and achievements
+            As PR & Communications Director at the Somaliland Civil Service Commission, I led the development and
+            publication of the quarterly magazine, showcasing government initiatives, reforms, and achievements
             throughout 2023.
           </p>
         </div>

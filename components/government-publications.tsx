@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ChevronLeft, ChevronRight, ExternalLink, Eye } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 
 export default function GovernmentPublications() {
@@ -165,13 +166,20 @@ export default function GovernmentPublications() {
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                      <Button className="bg-purple-600 hover:bg-purple-700 transition-all duration-300 transform hover:scale-105">
-                        <Eye className="mr-2 w-4 h-4" />
-                        View Details
+                      <Button
+                        asChild
+                        className="bg-purple-600 hover:bg-purple-700 transition-all duration-300 transform hover:scale-105"
+                      >
+                        <Link href="/portfolio">
+                          <Eye className="mr-2 w-4 h-4" />
+                          View in portfolio
+                        </Link>
                       </Button>
-                      <Button variant="outline" className="transition-all duration-300 transform hover:scale-105">
-                        <ExternalLink className="mr-2 w-4 h-4" />
-                        View More Publications
+                      <Button variant="outline" asChild className="transition-all duration-300 transform hover:scale-105">
+                        <Link href="/portfolio/magazine">
+                          <ExternalLink className="mr-2 w-4 h-4" />
+                          View More Publications
+                        </Link>
                       </Button>
                     </div>
                   </div>

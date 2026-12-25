@@ -1,38 +1,47 @@
-export default function Clients() {
-  const clients = [
-    { name: "Somaliland Civil Service Commission", logo: "/placeholder.svg?height=60&width=120" },
-    { name: "Ministry of Information", logo: "/placeholder.svg?height=60&width=120" },
-    { name: "Electoral Commission", logo: "/placeholder.svg?height=60&width=120" },
-    { name: "Ministry of Transport", logo: "/placeholder.svg?height=60&width=120" },
-    { name: "Sports Commission", logo: "/placeholder.svg?height=60&width=120" },
-    { name: "Immigration Department", logo: "/placeholder.svg?height=60&width=120" },
-  ]
+const institutions = [
+  "Civil Service Commission",
+  "Ministry of Information",
+  "Electoral Commission",
+  "Ministry of Transport",
+  "Sports Commission",
+  "Immigration Department",
+]
 
+export default function Clients() {
   return (
-    <section className="py-20 bg-white">
+    <section id="clients" className="border-t border-border py-20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Happy Clients</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Trusted by leading government institutions and organizations across Somaliland to deliver exceptional
-            communication and design solutions.
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Institutions</p>
+          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            Trusted by public institutions across Somaliland
+          </h2>
+          <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">
+            Identity systems, security documents and publications delivered for government commissions, ministries and
+            agencies.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
-          {clients.map((client, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300"
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {institutions.map((name) => (
+            <li
+              key={name}
+              className="flex min-h-20 items-center gap-3 rounded-xl border border-border bg-card px-5 py-4"
             >
-              <img
-                src={client.logo || "/placeholder.svg"}
-                alt={client.name}
-                className="max-h-12 w-auto opacity-60 hover:opacity-100 transition-opacity"
-              />
-            </div>
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-primary"
+              >
+                {name
+                  .split(" ")
+                  .map((word) => word[0])
+                  .join("")
+                  .slice(0, 3)}
+              </span>
+              <span className="text-sm font-medium leading-snug text-foreground">{name}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
